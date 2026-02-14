@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For My Queen ❤️</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: linear-gradient(to right, #ff758c, #ff7eb3);
+  color: white;
+  overflow-x: hidden;
+}
+section { display: none; padding: 40px; }
+button {
+  padding: 10px 20px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+}
+.yes { background: white; color: #ff4e75; }
+.no { background: black; color: white; position: absolute; }
+.hidden { display: none; }
+.gif { width: 250px; border-radius: 20px; }
+.gift { font-size: 60px; cursor: pointer; margin: 20px; }
+.envelope {
+  width: 200px;
+  height: 120px;
+  background: white;
+  margin: auto;
+  position: relative;
+  border-radius: 10px;
+}
+.seal {
+  width: 40px;
+  height: 40px;
+  background: red;
+  border-radius: 50%;
+  position: absolute;
+  top: 40px;
+  left: 80px;
+  cursor: pointer;
+}
+.letter {
+  background: white;
+  color: black;
+  padding: 20px;
+  margin-top: 20px;
+  border-radius: 10px;
+}
+</style>
+</head>
+<body>
+
+<!-- SECTION 1 -->
+<section id="q1" style="display:block;">
+<h1>Will You Be Mine Forever? ❤️</h1>
+<button class="yes" onclick="showYes()">Yes 💖</button>
+<button class="no" id="noBtn">No 😢</button>
+<p id="funnyText"></p>
+</section>
+
+<!-- SECTION 2 -->
+<section id="yesSection">
+<h2>Reasons Why You Should Say Yes 😌</h2>
+<p>• I’ll annoy you forever</p>
+<p>• I’ll hug you tight</p>
+<p>• I’ll choose you every single day</p>
+
+<img class="gif" src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif">
+
+<h2>LET’S BUILD OUR LIFE TOGETHER MY QUEEN 👑</h2>
+<p>No matter what the situation is, I will stay with you forever.</p>
+
+<button onclick="nextSection('letterSection')">Next 💌</button>
+</section>
+
+<!-- SECTION 3 -->
+<section id="letterSection">
+<h2>A Special Love Letter For My Queen 💕</h2>
+
+<div class="envelope">
+  <div class="seal" onclick="openLetter()"></div>
+</div>
+
+<div id="letterContent" class="letter hidden">
+<p>
+(You will paste your emotional letter here later ❤️)
+</p>
+<button onclick="nextSection('giftSection')">Next 🎁</button>
+</div>
+
+<audio id="bgMusic">
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+</section>
+
+<!-- SECTION 4 -->
+<section id="giftSection">
+<h2>Choose Your Surprise 🎁</h2>
+
+<div>
+<span class="gift" onclick="showGift(1)">🎁</span>
+<span class="gift" onclick="showGift(2)">🎁</span>
+<span class="gift" onclick="showGift(3)">🎁</span>
+</div>
+
+<div id="gift1" class="hidden">
+<h3>Our Playlist 🎵</h3>
+<iframe width="300" height="200"
+src="https://open.spotify.com/embed/playlist/YOUR_PLAYLIST_LINK">
+</iframe>
+</div>
+
+<div id="gift2" class="hidden">
+<h3>My Voice Message 🎤</h3>
+<audio controls>
+<source src="voice.mp3" type="audio/mpeg">
+</audio>
+</div>
+
+<div id="gift3" class="hidden">
+<h3>We Made It ❤️</h3>
+<img src="yourimage.jpg" width="250">
+<p>9 years have passed and I am giving you my whole heart forever.</p>
+</div>
+
+</section>
+
+<script>
+
+// NO BUTTON RUNS AWAY
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", () => {
+  noBtn.style.top = Math.random() * 400 + "px";
+  noBtn.style.left = Math.random() * 400 + "px";
+  document.getElementById("funnyText").innerText = "No is a bit shy 😂";
+});
+
+function showYes() {
+  document.getElementById("q1").style.display = "none";
+  document.getElementById("yesSection").style.display = "block";
+}
+
+function nextSection(id) {
+  document.querySelectorAll("section").forEach(sec => sec.style.display="none");
+  document.getElementById(id).style.display = "block";
+}
+
+function openLetter() {
+  document.getElementById("letterContent").classList.remove("hidden");
+  document.getElementById("bgMusic").play();
+}
+
+function showGift(num) {
+  document.getElementById("gift1").classList.add("hidden");
+  document.getElementById("gift2").classList.add("hidden");
+  document.getElementById("gift3").classList.add("hidden");
+  document.getElementById("gift"+num).classList.remove("hidden");
+}
+
+</script>
+
+</body>
+</html>
